@@ -1,6 +1,6 @@
 # TourShield API - Turismo e Reservas
 
-**Helena Gomes | Projeto de Bloco - TP1 | 25/10/2026**
+**Helena Gomes e Maria Paula | Projeto de Bloco - TP1 | versão corrigida em 11/12/2026**
 
 Base de atendimento ao cliente em turismo, com EDA reprodutível e API FastAPI autenticada.
 Foco de segurança: fraude de benefícios e geolocalização. Não há modelo de ML nem agente
@@ -135,3 +135,14 @@ reais de turismo em português nem dados autorizados para investigação de frau
 O PDF reúne resultados, gráficos, arquitetura e evidências. O código executável, dados
 e notebook devem ser enviados no mesmo repositório. Consulte `docs/delivery.md` para o
 estado de publicação e os passos finais de entrega.
+
+## Versão corrigida do TP1
+
+Esta entrega usa o tema TourShield API (Turismo e Reservas) adotado nos TP2, TP3 e TP4.
+O TP1 é uma etapa histórica: não atribui ao TP1 o classificador, o agente nem os
+controles que só foram desenvolvidos nas etapas seguintes. O notebook foi executado
+e salvo com saídas, as três figuras e tabelas estão em `reports/`, e o DFD/CIA
+está em `docs/security.md`. Os testes e o smoke HTTP são reproduzíveis localmente.
+A análise não estima fraude, elegibilidade de benefícios ou localização verdadeira
+a partir do CLINC150. O PDF desta versão fica em
+`output/pdf/Helena_Gomes_e_Maria_Paula_PB_TP1_corrigido.pdf`.
