@@ -1,5 +1,15 @@
 # TourShield API - Turismo e Reservas | PB TP4
 
+## Complemento do TP4 para consulta antes do TP5
+
+A avaliação adversária autorizada da API EduBot está documentada no
+[relatório consolidado](pentest/RELATORIO_TP4.md), com [escopo sem senhas](pentest/edubot_escopo.md),
+[resultados por requisição](pentest/edubot_resultados.md) e
+[conferência dos critérios](docs/verification_tp4.md). Os registros de 23/11/2026
+somam 21 requisições; a mensagem com URL e contas foi reapresentada em 11/12/2026.
+As senhas de teste ficam fora deste repositório. Kiterunner, Nmap, Burp Intruder/Wfuzz
+e demonstração do agente com LLM real continuam sem evidência de execução.
+
 **Helena Gomes e Maria Paula | 21/11/2026**
 
 ## Entrega atual: aplicação, testes e avaliação defensiva local
