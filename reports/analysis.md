@@ -1,6 +1,6 @@
 # Resultados e interpretação da EDA
 
-Helena Gomes | TourShield | PB TP1 | 25/10/2026
+Helena Gomes e Maria Paula | TourShield | PB TP1 | versão corrigida em 11/12/2026
 
 ## Qualidade e decisões
 
