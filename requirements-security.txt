@@ -1,1 +1,5 @@
 pip-audit==2.10.1
+pycryptodomex==3.24.2
+termcolor==3.3.0
+ratelimit==2.2.1
+requests==2.34.2

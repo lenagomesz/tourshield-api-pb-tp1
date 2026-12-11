@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-23",
+  "authors": [
+    "Helena Gomes",
+    "Maria Paula"
+  ],
+  "criteria": [
+    {
+      "number": 1,
+      "criterion": "TF-IDF + estimador e GridSearchCV",
+      "status": "Demonstrou",
+      "file": "eda/classification_tp4.ipynb; reports/tp4/grid_search.csv",
+      "evidence": "Notebook executado; C={0.1,1,10} e min_df={1,2,3}: nove combinações.",
+      "limitation": "Sem pendência específica.",
+      "strict_binary": "Demonstrou o item"
+    },
+    {
+      "number": 2,
+      "criterion": "Matriz de confusão, F1 por classe e ROC-AUC interpretados",
+      "status": "Demonstrou",
+      "file": "reports/tp4/metrics_by_class.csv; auc_by_class.csv; figures/",
+      "evidence": "Vinte classes; matriz e ROC-AUC one-vs-rest macro, com interpretação no notebook/PDF.",
+      "limitation": "AUC não foi confundida com acurácia ou calibração.",
+      "strict_binary": "Demonstrou o item"
+    },
+    {
+      "number": 3,
+      "criterion": "Baseline e justificativa de aprendizado útil",
+      "status": "Demonstrou",
+      "file": "reports/tp4/metrics.csv; docs/implementation_tp4.md",
+      "evidence": "Dummy: acurácia 5%; modelo final: 93,67%, macro-F1 0,9356; ganho e limites discutidos.",
+      "limitation": "Validação externa em português não foi alegada.",
+      "strict_binary": "Demonstrou o item"
+    },
+    {
+      "number": 4,
+      "criterion": "POST /classify com texto, JWT, intenção e probabilidade",
+      "status": "Demonstrou",
+      "file": "app/routes/classify.py; tests/test_tp4.py; reports/tp4/functional_api.json",
+      "evidence": "HTTP 200 com sessão válida; 401 sem token/inválido; retorno do modelo real.",
+      "limitation": "Sem pendência específica.",
+      "strict_binary": "Demonstrou o item"
+    },
+    {
+      "number": 5,
+      "criterion": "Serialização e carregamento na inicialização",
+      "status": "Demonstrou",
+      "file": "models/intent_classifier.joblib; models/manifest.json; main.py",
+      "evidence": "Artefato no repositório; hash/versão e preload no lifespan cobertos por teste.",
+      "limitation": "Joblib exige origem confiável, mesmo com hash.",
+      "strict_binary": "Demonstrou o item"
+    },
+    {
+      "number": 6,
+      "criterion": "Agente autônomo com Agent, Runner e function_tool para /classify",
+      "status": "Parcial",
+      "file": "app/agent.py; scripts/demo_agent_tp4.py; tests/test_tp4.py",
+      "evidence": "SDK e ferramenta executados, consumindo a API real; modo remoto implementado.",
+      "limitation": "Geração/seleção demonstrada usa modelo determinístico. Autonomia com LLM hospedado não foi validada; não marcar integralmente numa leitura estrita.",
+      "strict_binary": "Não demonstrou integralmente o item"
+    },
+    {
+      "number": 7,
+      "criterion": "Três turnos reconhecendo intenções e respondendo adequadamente",
+      "status": "Parcial",
+      "file": "reports/tp4/agent_conversation.json e .md",
+      "evidence": "Três turnos executados: book_hotel, rewards_balance e cancel_reservation; classificações reais.",
+      "limitation": "Resposta textual determinística. Exige validação com LLM ou aceite explícito do professor para demonstração integral.",
+      "strict_binary": "Não demonstrou integralmente o item"
+    },
+    {
+      "number": 8,
+      "criterion": "Ao menos dois ataques JWT com jwt_tool, método/resultado/evidência",
+      "status": "Demonstrou",
+      "file": "pentest/edubot_resultados.md B.3; evidencias/edubot/jwt_*",
+      "evidence": "jwt_tool -X a: variante enviada ao recurso próprio, 401; -C -d: seis candidatos, sem correspondência; stdout/tempo registrados.",
+      "limitation": "Sucesso do ataque não é requisito. RS256/HS256 não foi executado porque o fluxo observado é HS256.",
+      "strict_binary": "Demonstrou o item"
+    },
+    {
+      "number": 9,
+      "criterion": "Reconhecimento ativo com Kiterunner e Nmap",
+      "status": "Pendente de execução",
+      "file": "pentest/edubot_resultados.md B.2; documentation_probe.json",
+      "evidence": "Quatro operações conhecidas pela OpenAPI e leitura de health.",
+      "limitation": "Nenhuma execução Kiterunner/Nmap. Inventário documental não cumpre exigência nominal; IPs compartilhados Render não estão no escopo.",
+      "strict_binary": "Não demonstrou integralmente o item"
+    },
+    {
+      "number": 10,
+      "criterion": "BOLA/BFLA/IDOR e fuzzing com Burp Intruder ou Wfuzz",
+      "status": "Parcial",
+      "file": "pentest/edubot_resultados.md B.4-B.5; authorized_http.json",
+      "evidence": "A/B nos IDs 6/7: próprio 200 e cruzado 404; sete entradas inválidas retornaram 422.",
+      "limitation": "Executado por HTTPX, não Burp/Wfuzz. BFLA carece de rota administrativa e controle positivo no alvo. Não marcar integralmente.",
+      "strict_binary": "Não demonstrou integralmente o item"
+    },
+    {
+      "number": 11,
+      "criterion": "Log por ataque com método, payload, resposta e evidência",
+      "status": "Demonstrou",
+      "file": "pentest/log_parcial.md; pentest/RELATORIO_TP4.md; evidencias/edubot/",
+      "evidence": "Categorias separadas; 21 respostas HTTPS reais e stdout sanitizado, com pendências explícitas.",
+      "limitation": "Saídas de ferramentas ausentes não foram inventadas.",
+      "strict_binary": "Demonstrou o item"
+    },
+    {
+      "number": 12,
+      "criterion": "Avaliação preliminar e hipóteses fundamentadas",
+      "status": "Demonstrou",
+      "file": "pentest/edubot_resultados.md B.7; pentest/RELATORIO_TP4.md",
+      "evidence": "Nenhuma falha confirmada nos casos; hipóteses condicionais sobre iss/aud, expiração, rotas não publicadas e limites por IP.",
+      "limitation": "Hipóteses não são apresentadas como vulnerabilidades comprovadas.",
+      "strict_binary": "Demonstrou o item"
+    }
+  ],
+  "counts": {
+    "Demonstrou": 8,
+    "Parcial": 3,
+    "Pendente de execução": 1
+  },
+  "strict_demonstrated_fraction": 0.6666666666666666,
+  "interpretation": "Conferência conservadora; não é nota ou garantia da avaliação do professor."
+}

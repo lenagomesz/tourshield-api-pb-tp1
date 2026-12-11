@@ -102,6 +102,15 @@ def main():
               '## 8. Conclusão',
               f'Os sete controles solicitados possuem evidências de testes locais, com {summary["requests"]} verificações HTTP e {tests} testes automatizados aprovados na suíte completa. As observações são limitadas ao TourShield avaliado, às fixtures e aos casos documentados. Nenhum resultado pendente foi apresentado como execução real.']
     document=re.sub(r'(?m)^(\|.*\|)\n\n(?=\|)',r'\1\n','\n\n'.join(lines))
+    peer=ROOT/'pentest/edubot_resultados.md'
+    if peer.exists():
+        document=document.replace('# TourShield - Log parcial de avaliação defensiva da API',
+            '# TourShield - Log parcial TP4: avaliação local e API adversária autorizada',1)
+        document=document.replace('## 1. Escopo e autorização',
+            '## Parte A - Avaliação local do TourShield (21/11/2026)\n\n'
+            'A Parte B ao final registra, separadamente, a avaliação autorizada do EduBot em 23/11/2026. '
+            'Os resultados locais abaixo não são resultados do EduBot.\n\n## 1. Escopo e autorização',1)
+        document+='\n\n'+peer.read_text(encoding='utf-8')
     (ROOT/'pentest/log_parcial.md').write_text(document+'\n',encoding='utf-8',newline='\n')
     manifest={'controls':controls,'http_checks':summary['requests'],'pytest_passed':tests,
               'scope':'avaliação defensiva da própria API; sem alvos externos',
