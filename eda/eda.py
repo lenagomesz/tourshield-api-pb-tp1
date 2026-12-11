@@ -1,6 +1,6 @@
 # %% [markdown]
 # # TourShield - análise exploratória inicial
-# Helena Gomes | PB TP1 | 25/10/2026
+# Helena Gomes e Maria Paula | PB TP1 | versão corrigida em 11/12/2026
 # Executável offline a partir da raiz: python eda/eda.py
 # Recorte CLINC150: 20 intenções ligadas a turismo, reservas, localização e benefícios.
 # Não é base de fraudes nem de chamados reais. Mensagens originais em inglês.
