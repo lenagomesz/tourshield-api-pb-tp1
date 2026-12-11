@@ -119,7 +119,7 @@ p("API de Turismo e Reservas", "SubTS")
 p("Fraude de benefícios e geolocalização", "SubTS")
 story.append(Spacer(1, 24))
 p("Projeto de Bloco | Trabalho Prático 1", "H2TS")
-p("<b>Helena Gomes</b><br/>25 de outubro de 2026")
+p("<b>Helena Gomes e Maria Paula</b><br/>Versão corrigida: 11 de dezembro de 2026")
 p("Competência integradora: definir o domínio do sistema com EDA exploratória e API FastAPI autenticada como base.")
 story.append(Spacer(1, 20))
 table([["Dados analisados", "API verificada", "Evidências"],
@@ -238,7 +238,7 @@ table([["Verificação executada", "Evidência / resultado"],
  ["Testes automatizados", f"{tests} aprovados; reports/tests.xml"],
  ["HTTP real com Uvicorn", f"/health {smoke['health']}; /predict sem token {smoke['predict_without_token']}; login {smoke['auth_token']}; /predict autenticado {smoke['predict_with_token']}"],
  ["Segurança testada", "Credencial incorreta, JWT expirado/assinatura/claims/algoritmo inválidos, conta inativa e validação de entrada"]], [180,315], small=True)
-p("Um aviso de depreciação do TestClient/httpx permanece no ambiente verificado; não houve falha de teste. Relatórios estão em reports/ e o DFD em docs/security.md.", "SmallTS")
+p("Nesta revisão, a EDA e o notebook foram executados novamente e 26 testes automatizados passaram. O smoke HTTP acima é o registro histórico de reports/smoke.json da entrega original; sua repetição nesta sessão não foi concluída por bloqueio de conexão loopback do ambiente. O DFD está em docs/security.md.", "SmallTS")
 p("Referências e entrega", "H2TS")
 p('Larson et al. (2019). <i>An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction</i>. EMNLP-IJCNLP. <link href="https://aclanthology.org/D19-1131/">aclanthology.org/D19-1131</link>.<br/>Dataset e licença: <link href="https://github.com/clinc/oos-eval">github.com/clinc/oos-eval</link>; CC BY 3.0.<br/>FastAPI: <link href="https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/">documentação oficial de OAuth2 e JWT</link>.', "SmallTS")
 p('Entrega: <link href="https://github.com/lenagomesz/tourshield-api-pb-tp1">github.com/lenagomesz/tourshield-api-pb-tp1</link>. Enviar o link e este PDF no campo da disciplina. O repositório contém os artefatos executáveis; o relatório não os substitui.', "SmallTS")
@@ -251,12 +251,12 @@ def footer(canvas, doc):
     canvas.setFont("Helvetica", 8)
     canvas.setFillColor(NAVY)
     canvas.drawString(50, height-28, "TOURSHIELD API | PB TP1")
-    canvas.drawString(50, 27, "Helena Gomes | 25/10/2026")
+    canvas.drawString(50, 27, "Helena Gomes e Maria Paula | TP1 corrigido | 11/12/2026")
     canvas.drawRightString(width-50, 27, str(doc.page))
 
 
-path = OUT / "Helena_Gomes_PB_TP1.PDF"
+path = OUT / "Helena_Gomes_e_Maria_Paula_PB_TP1_corrigido.pdf"
 document = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=50, rightMargin=50,
-    topMargin=55, bottomMargin=48, title="TourShield API - PB TP1", author="Helena Gomes")
+    topMargin=55, bottomMargin=48, title="TourShield API - PB TP1", author="Helena Gomes e Maria Paula")
 document.build(story, onFirstPage=footer, onLaterPages=footer)
 print(path)
