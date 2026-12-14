@@ -1,0 +1,81 @@
+{
+  "turns": [
+    {
+      "turn": 1,
+      "user_text": "What is my rewards balance?",
+      "assistant_reply": "Intenção: rewards_balance; probabilidade estimada: 98.3%. Nenhuma reserva ou benefício foi autorizado.",
+      "reservation_id": null,
+      "items_in_session_before_this_turn": 0,
+      "items_in_session_after_this_turn": 4
+    },
+    {
+      "turn": 2,
+      "user_text": "Can you check the status of reservation 47876ccf-2f46-454d-a70b-9e396474f527 for me?",
+      "assistant_reply": "Sua reserva (47876ccf-2f46-454d-a70b-9e396474f527) para Lisboa está com status: requested.",
+      "reservation_id": "47876ccf-2f46-454d-a70b-9e396474f527",
+      "items_in_session_before_this_turn": 4,
+      "items_in_session_after_this_turn": 8
+    }
+  ],
+  "db_path": "reports/tp5/agent_sessions.sqlite3",
+  "conversation_id": "tp5-helena-demo",
+  "final_item_count_in_sqlite_db": 8,
+  "final_items_preview": [
+    {
+      "content": "What is my rewards balance?",
+      "role": "user"
+    },
+    {
+      "arguments": "{\"text\": \"What is my rewards balance?\"}",
+      "call_id": "call_88b590f28a7f431cb293a916042935ce",
+      "name": "classify_intent",
+      "type": "function_call"
+    },
+    {
+      "call_id": "call_88b590f28a7f431cb293a916042935ce",
+      "output": "{\"intent\":\"rewards_balance\",\"probability\":0.9831376376541758,\"model_version\":\"tourshield-intents-tp4-v1\"}",
+      "type": "function_call_output"
+    },
+    {
+      "id": "msg_4632a4a16de14b2bb263236138ba83ac",
+      "content": [
+        {
+          "annotations": [],
+          "text": "Intenção: rewards_balance; probabilidade estimada: 98.3%. Nenhuma reserva ou benefício foi autorizado.",
+          "type": "output_text"
+        }
+      ],
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    },
+    {
+      "content": "Can you check the status of reservation 47876ccf-2f46-454d-a70b-9e396474f527 for me?",
+      "role": "user"
+    },
+    {
+      "arguments": "{\"reservation_id\": \"47876ccf-2f46-454d-a70b-9e396474f527\"}",
+      "call_id": "call_b1fca0f6663f447785df869455d8272c",
+      "name": "check_reservation_status",
+      "type": "function_call"
+    },
+    {
+      "call_id": "call_b1fca0f6663f447785df869455d8272c",
+      "output": "{\"id\":\"47876ccf-2f46-454d-a70b-9e396474f527\",\"destination\":\"Lisboa\",\"status\":\"requested\"}",
+      "type": "function_call_output"
+    },
+    {
+      "id": "msg_5f87c30fca6040b490e4f8091dedbe15",
+      "content": [
+        {
+          "annotations": [],
+          "text": "Sua reserva (47876ccf-2f46-454d-a70b-9e396474f527) para Lisboa está com status: requested.",
+          "type": "output_text"
+        }
+      ],
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ]
+}

@@ -292,3 +292,42 @@ após os notebooks, testes, scan e evidência do CI. A geração não resolve a 
 
 Orientações finais: [entrega TP3](docs/delivery_tp3.md). TP1 e TP2 permanecem como
 histórico; auditoria e limites atuais estão em docs/audit_final_tp3.md.
+
+## Entrega TP5 — memória persistente, nova ferramenta, tool_use_behavior/tool_choice e pentest adversarial
+
+- **Correção da pendência crítica do TP4** (feedback do professor: validar o agente com um
+  modelo de linguagem real, não um double determinístico): [`app/agent.py`](app/agent.py)
+  `build_agent()` já aceita um modelo remoto via `OPENAI_API_KEY`/`OPENAI_MODEL`; o script
+  [`scripts/demo_agent_real_llm_tp5.py`](scripts/demo_agent_real_llm_tp5.py) roda a mesma
+  demonstração de três turnos do TP4, mas com o modelo de verdade interpretando, decidindo
+  usar a ferramenta e redigindo a resposta — **pendente de uma chave OpenAI real para ser
+  executado**; sem a chave, o script recusa rodar com uma mensagem clara em vez de simular.
+- **Memória persistente (SQLiteSession):** [`scripts/demo_session_tp5.py`](scripts/demo_session_tp5.py)
+  roda em duas (ou mais) execuções **separadas** do processo Python, com o mesmo
+  `--conversation-id`, e prova que o histórico sobrevive ao reinício
+  (`reports/tp5/session_persistence.json`, 0 → 4 → 8 itens entre a 1ª e a 2ª chamada).
+- **Nova ferramenta tipada:** `check_reservation_status` (Pydantic `ReservationStatusQuery`
+  em [`app/models.py`](app/models.py)) consulta `GET /reservations/{id}` da própria API.
+- **`tool_use_behavior` e `tool_choice`:** [`scripts/demo_tool_behavior_tp5.py`](scripts/demo_tool_behavior_tp5.py)
+  compara, com a mesma mensagem de entrada, o comportamento padrão (`run_llm_again`, 2
+  chamadas ao modelo), `stop_on_first_tool` (1 chamada, resposta final = saída bruta da
+  ferramenta) e `tool_choice` forçado (ferramenta efetivamente chamada ignora o conteúdo da
+  mensagem) — ver `reports/tp5/tool_behavior_comparison.md`.
+- **Pentest adversarial contra a API do colega** (EduBot Analytics,
+  `https://edubot-analytics.onrender.com/`, autorização por escrito recebida da
+  desenvolvedora): [`pentest/relatorio-final.md`](pentest/relatorio-final.md), com 3
+  vulnerabilidades confirmadas (evasão de WAF, exceção não tratada/500 em ID fora da faixa,
+  falta de *output encoding* em campo de texto livre) e evidência bruta em
+  `pentest/evidencias/pentest_tp5/`.
+- **Resposta ao colega sobre o TourShield:** [`pentest/resposta-colega.md`](pentest/resposta-colega.md)
+  — **pendente**: falta receber o relatório do colega sobre as vulnerabilidades encontradas
+  nesta própria API para poder responder causa raiz + correção específica de cada uma.
+
+```powershell
+python -m scripts.demo_session_tp5 --turn 1
+python -m scripts.demo_session_tp5 --turn 2
+python -m scripts.demo_session_tp5 --dump
+python -m scripts.demo_tool_behavior_tp5
+python -m scripts.demo_agent_real_llm_tp5   # requer OPENAI_API_KEY/OPENAI_MODEL no .env
+pytest tests/ -v
+```

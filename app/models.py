@@ -79,3 +79,16 @@ class ClassifyResponse(BaseModel):
     intent: str
     probability: float = Field(ge=0,le=1)
     model_version: str
+
+
+class ReservationStatusQuery(StrictInput):
+    """TP5: typed input for the new function_tool that checks a reservation's status."""
+    reservation_id: str = Field(min_length=1, max_length=64)
+
+    @field_validator("reservation_id")
+    @classmethod
+    def nonblank_reservation_id(cls, value):
+        value = value.strip()
+        if not value:
+            raise ValueError("reservation_id não pode estar vazio")
+        return value

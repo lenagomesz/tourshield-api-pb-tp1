@@ -1,0 +1,35 @@
+[
+  {
+    "label": "A - padrao (run_llm_again)",
+    "tool_use_behavior": "run_llm_again",
+    "tool_choice": null,
+    "input_message": "What is my rewards balance?",
+    "model_invocations": 2,
+    "tools_actually_called": [
+      "classify_intent"
+    ],
+    "final_output": "Intenção: rewards_balance; probabilidade: 98.3%."
+  },
+  {
+    "label": "B - stop_on_first_tool",
+    "tool_use_behavior": "stop_on_first_tool",
+    "tool_choice": null,
+    "input_message": "What is my rewards balance?",
+    "model_invocations": 1,
+    "tools_actually_called": [
+      "classify_intent"
+    ],
+    "final_output": "{\"intent\":\"rewards_balance\",\"probability\":0.9831376376541758,\"model_version\":\"tourshield-intents-tp4-v1\"}"
+  },
+  {
+    "label": "C - tool_choice forcado",
+    "tool_use_behavior": "run_llm_again",
+    "tool_choice": "check_reservation_status",
+    "input_message": "What is my rewards balance?",
+    "model_invocations": 2,
+    "tools_actually_called": [
+      "check_reservation_status"
+    ],
+    "final_output": "Reserva ?: status desconhecido."
+  }
+]

@@ -7,8 +7,9 @@ import json
 import os
 from urllib.parse import urlsplit
 import httpx
-from agents import Agent, Runner, RunConfig, RunContextWrapper, function_tool
-from app.models import ClassifyRequest, ClassifyResponse
+from agents import Agent, ModelSettings, Runner, RunConfig, RunContextWrapper, function_tool
+from agents.memory import SQLiteSession
+from app.models import ClassifyRequest, ClassifyResponse, ReservationStatusQuery
 
 SYSTEM_PROMPT='''Você é o assistente TourShield para atendimento de turismo e reservas.
 Em cada nova mensagem, use classify_intent com o texto original para encaminhar a intenção.
@@ -53,18 +54,51 @@ async def classify_intent(ctx:RunContextWrapper[AgentContext], text:str)->str:
     return ClassifyResponse.model_validate(response.json()).model_dump_json()
 
 
-def build_agent(model=None):
+@function_tool
+async def check_reservation_status(ctx:RunContextWrapper[AgentContext], reservation_id:str)->str:
+    """Consulta o status da própria reserva (TourShield) por ID, via GET /reservations/{id}."""
+    try:
+        query=ReservationStatusQuery(reservation_id=reservation_id)
+    except ValueError:
+        return json.dumps({'error':'reservation_id inválido.'})
+    try:
+        response=await ctx.context.client.get('/reservations/'+query.reservation_id,
+                        headers={'Authorization':'Bearer '+ctx.context.token})
+    except httpx.HTTPError:
+        return json.dumps({'error':'API temporariamente indisponível; procure atendimento humano.'})
+    if response.status_code==404:
+        return json.dumps({'error':'Reserva não encontrada para este usuário.'})
+    if response.status_code!=200:
+        return json.dumps({'error':'Consulta de reserva indisponível.','http_status':response.status_code})
+    return response.text
+
+
+def build_agent(model=None,tools=None,tool_use_behavior='run_llm_again',tool_choice=None):
+    """TP5: tool_use_behavior ('run_llm_again', padrão, ou 'stop_on_first_tool') decide se o LLM é
+    chamado de novo depois de uma ferramenta executar. tool_choice (None/'auto', 'required', ou o nome
+    de uma ferramenta) é passado via ModelSettings e obriga/libera qual ferramenta o modelo deve usar."""
     if model is None:
         if not os.getenv('OPENAI_API_KEY') or not os.getenv('OPENAI_MODEL'):
             raise RuntimeError('Configure OPENAI_API_KEY e OPENAI_MODEL para usar um modelo remoto.')
         model=os.environ['OPENAI_MODEL']
     return Agent[AgentContext](name='TourShield Atendimento',instructions=SYSTEM_PROMPT,
-                               tools=[classify_intent],model=model)
+                               tools=tools if tools is not None else [classify_intent,check_reservation_status],
+                               model=model,tool_use_behavior=tool_use_behavior,
+                               model_settings=ModelSettings(tool_choice=tool_choice))
 
 
-async def run_live(username,api_url):
+def build_session(conversation_id,db_path='reports/tp5/agent_sessions.sqlite3'):
+    """TP5 item 1: memória persistente via SQLiteSession. Mesmo conversation_id em execuções
+    separadas do programa recupera o histórico gravado em disco (não é ':memory:')."""
+    from pathlib import Path
+    Path(db_path).parent.mkdir(parents=True,exist_ok=True)
+    return SQLiteSession(session_id=conversation_id,db_path=db_path)
+
+
+async def run_live(username,api_url,conversation_id=None):
     api_url=validate_api_url(api_url)
     agent=build_agent()
+    session=build_session(conversation_id) if conversation_id else None
     async with httpx.AsyncClient(base_url=api_url,timeout=10,follow_redirects=False,trust_env=False) as client:
         password=getpass.getpass('Senha da API TourShield: ')
         login=await client.post('/auth/token',data={'username':username,'password':password})
@@ -76,21 +110,31 @@ async def run_live(username,api_url):
         while True:
             text=input('Você: ')
             if text.lower()=='sair':break
-            history.append({'role':'user','content':text})
+            run_kwargs=dict(context=context,max_turns=4,run_config=RunConfig(tracing_disabled=True))
+            if session is not None:
+                run_kwargs['session']=session
+            else:
+                history.append({'role':'user','content':text})
             try:
-                result=await Runner.run(agent,history,context=context,max_turns=4,
-                                        run_config=RunConfig(tracing_disabled=True))
+                if session is not None:
+                    result=await Runner.run(agent,text,**run_kwargs)
+                else:
+                    result=await Runner.run(agent,history,**run_kwargs)
             except Exception:
                 print('TourShield: atendimento temporariamente indisponível; tente novamente ou procure suporte humano.')
-                history.pop()
+                if session is None:
+                    history.pop()
                 continue
             print('TourShield:',result.final_output)
-            history=result.to_input_list()
+            if session is None:
+                history=result.to_input_list()
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--username',default='helena')
     parser.add_argument('--api-url',default='http://127.0.0.1:8000')
+    parser.add_argument('--conversation-id',default=None,
+                         help='TP5: ativa memória persistente (SQLiteSession) com este ID de conversa.')
     args=parser.parse_args()
-    asyncio.run(run_live(args.username,args.api_url))
+    asyncio.run(run_live(args.username,args.api_url,args.conversation_id))
