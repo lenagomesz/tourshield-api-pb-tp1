@@ -1,6 +1,12 @@
-# TourShield API - Turismo e Reservas | PB TP4
+# TourShield API - Turismo e Reservas | PB TP1-TP5
 
-**Helena Gomes e Maria Paula | 21/11/2026**
+**Helena Gomes e Maria Paula**
+
+**Repositório (entrega final, TP1 a TP5):** https://github.com/lenagomesz/tourshield-api-pb-tp1
+(branch `tp4-classifier-agent`: https://github.com/lenagomesz/tourshield-api-pb-tp1/tree/tp4-classifier-agent)
+
+PDFs de cada etapa em `output/pdf/`: `Helena_Gomes_PB_TP1.PDF`, `Helena_Gomes_PB_TP2.PDF`,
+`Helena_Gomes_PB_TP3.PDF`, `helena_gomes_PB_TP4.PDF`, `Helena_Gomes_e_Maria_Paula_PB_TP5.PDF`.
 
 ## Entrega atual: aplicação, testes e avaliação defensiva local
 
