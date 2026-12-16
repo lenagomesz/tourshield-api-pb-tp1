@@ -297,11 +297,16 @@ histórico; auditoria e limites atuais estão em docs/audit_final_tp3.md.
 
 - **Correção da pendência crítica do TP4** (feedback do professor: validar o agente com um
   modelo de linguagem real, não um double determinístico): [`app/agent.py`](app/agent.py)
-  `build_agent()` já aceita um modelo remoto via `OPENAI_API_KEY`/`OPENAI_MODEL`; o script
-  [`scripts/demo_agent_real_llm_tp5.py`](scripts/demo_agent_real_llm_tp5.py) roda a mesma
-  demonstração de três turnos do TP4, mas com o modelo de verdade interpretando, decidindo
-  usar a ferramenta e redigindo a resposta — **pendente de uma chave OpenAI real para ser
-  executado**; sem a chave, o script recusa rodar com uma mensagem clara em vez de simular.
+  `build_agent()` aceita um modelo remoto via `OPENAI_API_KEY`/`OPENAI_MODEL` e, quando não há
+  chave da própria OpenAI, também `OPENAI_BASE_URL` para apontar para qualquer provedor
+  compatível com a API da OpenAI (ex.: [Groq](https://console.groq.com/keys), que tem camada
+  gratuita sem cartão de crédito, ou o endpoint OpenAI-compatível gratuito do Google AI
+  Studio/Gemini) — continua sendo um modelo de linguagem real e hospedado, não uma simulação.
+  O script [`scripts/demo_agent_real_llm_tp5.py`](scripts/demo_agent_real_llm_tp5.py) roda a
+  mesma demonstração de três turnos do TP4, mas com o modelo de verdade interpretando,
+  decidindo usar a ferramenta e redigindo a resposta — **pendente de uma chave (OpenAI ou de
+  um provedor compatível) para ser executado**; sem chave, o script recusa rodar com uma
+  mensagem clara em vez de simular.
 - **Memória persistente (SQLiteSession):** [`scripts/demo_session_tp5.py`](scripts/demo_session_tp5.py)
   roda em duas (ou mais) execuções **separadas** do processo Python, com o mesmo
   `--conversation-id`, e prova que o histórico sobrevive ao reinício
@@ -320,8 +325,8 @@ histórico; auditoria e limites atuais estão em docs/audit_final_tp3.md.
   falta de *output encoding* em campo de texto livre) e evidência bruta em
   `pentest/evidencias/pentest_tp5/`.
 - **Resposta ao colega sobre o TourShield:** [`pentest/resposta-colega.md`](pentest/resposta-colega.md)
-  — **pendente**: falta receber o relatório do colega sobre as vulnerabilidades encontradas
-  nesta própria API para poder responder causa raiz + correção específica de cada uma.
+  — **não entregue pelo colega**, apesar de contatado por esta dupla; documentado como
+  pendência não imputável a esta entrega.
 
 ```powershell
 python -m scripts.demo_session_tp5 --turn 1

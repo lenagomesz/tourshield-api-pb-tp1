@@ -7,7 +7,8 @@ import json
 import os
 from urllib.parse import urlsplit
 import httpx
-from agents import Agent, ModelSettings, Runner, RunConfig, RunContextWrapper, function_tool
+from agents import (Agent, AsyncOpenAI, ModelSettings, OpenAIChatCompletionsModel, Runner,
+                     RunConfig, RunContextWrapper, function_tool)
 from agents.memory import SQLiteSession
 from app.models import ClassifyRequest, ClassifyResponse, ReservationStatusQuery
 
@@ -80,7 +81,15 @@ def build_agent(model=None,tools=None,tool_use_behavior='run_llm_again',tool_cho
     if model is None:
         if not os.getenv('OPENAI_API_KEY') or not os.getenv('OPENAI_MODEL'):
             raise RuntimeError('Configure OPENAI_API_KEY e OPENAI_MODEL para usar um modelo remoto.')
-        model=os.environ['OPENAI_MODEL']
+        base_url=os.getenv('OPENAI_BASE_URL')
+        if base_url:
+            # Permite usar qualquer provedor compatível com a API da OpenAI (ex.: Groq,
+            # Google AI Studio/Gemini) quando não há uma chave da OpenAI propriamente dita.
+            # Continua sendo um modelo de linguagem real e hospedado, não uma simulação.
+            client=AsyncOpenAI(base_url=base_url,api_key=os.environ['OPENAI_API_KEY'])
+            model=OpenAIChatCompletionsModel(model=os.environ['OPENAI_MODEL'],openai_client=client)
+        else:
+            model=os.environ['OPENAI_MODEL']
     return Agent[AgentContext](name='TourShield Atendimento',instructions=SYSTEM_PROMPT,
                                tools=tools if tools is not None else [classify_intent,check_reservation_status],
                                model=model,tool_use_behavior=tool_use_behavior,
