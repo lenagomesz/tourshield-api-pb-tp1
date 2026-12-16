@@ -327,6 +327,8 @@ histórico; auditoria e limites atuais estão em docs/audit_final_tp3.md.
 - **Resposta ao colega sobre o TourShield:** [`pentest/resposta-colega.md`](pentest/resposta-colega.md)
   — **não entregue pelo colega**, apesar de contatado por esta dupla; documentado como
   pendência não imputável a esta entrega.
+- **PDF:** [`output/pdf/Helena_Gomes_e_Maria_Paula_PB_TP5.PDF`](output/pdf/Helena_Gomes_e_Maria_Paula_PB_TP5.PDF),
+  gerado por `python -m scripts.build_report_tp5`.
 
 ```powershell
 python -m scripts.demo_session_tp5 --turn 1
